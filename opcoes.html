@@ -22,14 +22,20 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1608143177581694');
+    fbq('init', '1508109864629246');
     var _pvEventId = 'pv_opcoes_' + Date.now();
     fbq('track', 'PageView', {}, { eventID: _pvEventId });
-    var _vcEventId = 'vc_opcoes_' + Date.now();
-    fbq('track', 'ViewContent', {}, { eventID: _vcEventId });
+    fbq('track', 'ViewContent', {
+        content_name: 'Opciones de Donativo - Guigui México',
+        content_category: 'Donativo',
+        content_ids: ['guigui-mx'],
+        content_type: 'product',
+        currency: 'MXN',
+        value: 500
+    }, { eventID: 'vc_opcoes_' + Date.now() });
     </script>
     <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1608143177581694&ev=PageView&noscript=1"
+    src="https://www.facebook.com/tr?id=1508109864629246&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
 

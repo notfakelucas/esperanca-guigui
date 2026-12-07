@@ -27,12 +27,18 @@
             s.parentNode.insertBefore(t, s)
         }(window, document, 'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1952053748824197');
+        fbq('init', '1508109864629246');
         var _pvEventId = 'pv_index_' + Date.now();
         fbq('track', 'PageView', {}, { eventID: _pvEventId });
+        fbq('track', 'ViewContent', {
+            content_name: 'Ayuda a Guigui México',
+            content_category: 'Donativo',
+            currency: 'MXN',
+            value: 500
+        }, { eventID: 'vc_index_' + Date.now() });
     </script>
     <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1952053748824197&ev=PageView&noscript=1" /></noscript>
+            src="https://www.facebook.com/tr?id=1508109864629246&ev=PageView&noscript=1" /></noscript>
     <!-- End Meta Pixel Code -->
 
     <!-- Utmify Pixel -->

@@ -24,12 +24,12 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1608143177581694');
+    fbq('init', '1508109864629246');
     var _pvEventId = 'pv_pagamento_' + Date.now();
     fbq('track', 'PageView', {}, { eventID: _pvEventId });
     </script>
     <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1608143177581694&ev=PageView&noscript=1"
+    src="https://www.facebook.com/tr?id=1508109864629246&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
 
@@ -613,6 +613,14 @@
         </div>
     </div>
     <script>
+        async function sha256(str) {
+            if (!str) return null;
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str.trim().toLowerCase()));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+        }
+
+        var _amInitiateCheckoutFired = false;
+
         document.addEventListener("DOMContentLoaded", function () {
             const urlParams = new URLSearchParams(window.location.search);
             const amountParam = urlParams.get('amount');
@@ -673,11 +681,33 @@
                     step3Container.classList.remove('step-disabled');
                     summaryContainer.classList.remove('step-disabled');
                     ctaContainer.classList.remove('step-disabled');
+
+                    if (!_amInitiateCheckoutFired) {
+                        _amInitiateCheckoutFired = true;
+                        const _icEventId = 'ic_' + Date.now() + '_' + Math.random().toString(36).substr(2,6);
+                        const _amount = parseFloat(new URLSearchParams(window.location.search).get('amount') || '500');
+                        (async function() {
+                            const ph = await sha256(phoneVal.replace(/\D/g,''));
+                            const em = emailInput.value.trim() ? await sha256(emailInput.value.trim()) : null;
+                            const matchData = { ph: ph };
+                            if (em) matchData.em = em;
+                            if (typeof fbq !== 'undefined') {
+                                fbq('init', '1508109864629246', matchData);
+                                fbq('track', 'InitiateCheckout', {
+                                    value: _amount,
+                                    currency: 'MXN',
+                                    content_name: 'Donativo Guigui México',
+                                    num_items: 1
+                                }, { eventID: _icEventId });
+                            }
+                        })();
+                    }
                 } else {
                     step2Check.style.opacity = '0';
                     step3Container.classList.add('step-disabled');
                     summaryContainer.classList.add('step-disabled');
                     ctaContainer.classList.add('step-disabled');
+                    _amInitiateCheckoutFired = false;
                 }
             }
 
@@ -715,13 +745,16 @@
                 };
 
             const icEventId = 'ic_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+            const apiEventId = 'api_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
 
             if (typeof fbq !== 'undefined') {
-                fbq('track', 'InitiateCheckout', {
+                fbq('track', 'AddPaymentInfo', {
                     value: amount,
                     currency: 'MXN',
-                    content_name: 'Donativo Guigui México'
-                }, { eventID: icEventId });
+                    content_name: 'Donativo Guigui México',
+                    content_ids: ['guigui-mx'],
+                    content_type: 'product'
+                }, { eventID: apiEventId });
             }
 
             const utmQuery = window.UTMManager ? window.UTMManager.buildQuery().replace(/^\?/, '') : '';
