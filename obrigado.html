@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>¡Gracias! - Guigui México</title>
+    <title>Instrucciones de Pago - Guigui México</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
@@ -64,16 +64,6 @@
             flex-direction: column;
         }
 
-        .content-wrapper {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-            width: 100%;
-        }
-
         header {
             display: flex;
             justify-content: center;
@@ -98,10 +88,7 @@
             gap: 6px;
         }
 
-        .logo-main i {
-            color: #2F9D67;
-            font-size: 18px;
-        }
+        .logo-main i { color: #2F9D67; font-size: 18px; }
 
         .logo-title {
             font-weight: 800;
@@ -119,14 +106,21 @@
             text-transform: uppercase;
         }
 
+        .content-wrapper {
+            padding: 24px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .success-icon-wrap {
             position: relative;
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 30px;
+            margin: 24px 0 20px;
         }
 
         .glow {
@@ -134,8 +128,8 @@
             width: 100%;
             height: 100%;
             background: #22c55e;
-            filter: blur(30px);
-            opacity: 0.4;
+            filter: blur(25px);
+            opacity: 0.35;
             border-radius: 50%;
             z-index: 1;
             animation: pulse-glow 3s infinite alternate;
@@ -144,138 +138,203 @@
         .success-circle {
             position: relative;
             z-index: 2;
-            width: 100px;
-            height: 100px;
+            width: 84px;
+            height: 84px;
             background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 48px;
+            font-size: 36px;
             box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.4);
         }
 
         @keyframes pulse-glow {
-            0% { transform: scale(0.8); opacity: 0.3; }
-            100% { transform: scale(1.2); opacity: 0.6; }
+            0% { transform: scale(0.8); opacity: 0.25; }
+            100% { transform: scale(1.2); opacity: 0.5; }
         }
 
         .title {
-            font-size: 36px;
+            font-size: 28px;
             font-weight: 900;
             color: #0f172a;
-            margin-bottom: 12px;
-            letter-spacing: -1px;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
             text-align: center;
         }
 
         .subtitle {
-            font-size: 18px;
-            color: #475569;
-            margin-bottom: 40px;
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 28px;
             text-align: center;
             font-weight: 500;
+            line-height: 1.4;
+            max-width: 300px;
         }
 
-        .receipt-card {
+        .steps-banner {
+            width: 100%;
+            background: linear-gradient(135deg, #115934, #0a3d22);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .steps-banner-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #86efac;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #e2e8f0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .step-num {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .clabe-card {
             width: 100%;
             background: white;
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            margin-bottom: 40px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            padding: 20px;
+            margin-bottom: 16px;
         }
 
-        .receipt-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        .receipt-row:last-child {
-            border-bottom: none;
-        }
-
-        .receipt-label {
-            font-size: 16px;
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        .receipt-value {
-            font-size: 20px;
+        .clabe-label {
+            font-size: 11px;
             font-weight: 800;
-            color: #0f172a;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
         }
 
-        .method-badge {
+        .clabe-number {
+            font-size: 22px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 1px;
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+
+        .btn-copy {
             display: flex;
             align-items: center;
             gap: 8px;
+            padding: 10px 18px;
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #15803d;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:active, .btn-copy.copied {
+            background: #dcfce7;
+            border-color: #4ade80;
+        }
+
+        .details-card {
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #f1f5f9;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-label {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .detail-value {
             font-size: 14px;
             font-weight: 800;
             color: #0f172a;
-            border: 1px solid #e2e8f0;
-            padding: 6px 12px;
-            border-radius: 12px;
+            text-align: right;
+            max-width: 200px;
         }
 
-        .method-badge img {
-            height: 14px;
+        .detail-value.amount {
+            font-size: 18px;
+            color: #16a34a;
         }
 
         .btn-home {
             width: 100%;
-            padding: 20px;
-            background-color: #16a34a;
+            padding: 18px;
+            background: linear-gradient(90deg, #16a34a, #115934);
             color: white;
             border: none;
-            border-radius: 20px;
-            font-size: 18px;
+            border-radius: 14px;
+            font-size: 16px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 10px;
             text-decoration: none;
-            box-shadow: 0 10px 20px -5px rgba(22, 163, 74, 0.3);
-            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.2);
+            transition: transform 0.2s;
         }
 
-        .btn-home:active {
-            transform: scale(0.98);
-        }
+        .btn-home:active { transform: scale(0.98); }
 
-        .trust-footer {
-            position: absolute;
-            bottom: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .trust-footer .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 700;
-            color: #64748b;
-        }
-
-        .trust-footer .logo i {
-            color: #d97706;
-        }
-
-        .trust-footer .text {
-            font-size: 12px;
+        .footer-text {
+            margin-top: 24px;
+            font-size: 11px;
             color: #94a3b8;
             text-align: center;
-            max-width: 280px;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -294,51 +353,95 @@
         </header>
 
         <div class="content-wrapper">
+
             <div class="success-icon-wrap">
-            <div class="glow"></div>
-            <div class="success-circle">
-                <i class="fa-solid fa-check"></i>
-            </div>
-        </div>
-
-        <h1 class="title">¡Gracias!</h1>
-        <p class="subtitle">Tu donativo salva vidas.</p>
-
-        <div class="receipt-card">
-            <div class="receipt-row">
-                <span class="receipt-label">Donativo</span>
-                <span class="receipt-value" id="amount-value">$500 MXN</span>
-            </div>
-            <div class="receipt-row">
-                <span class="receipt-label">Método</span>
-                <div class="method-badge" id="method-badge-container">
-                    <img src="./paypal.png" alt="PayPal" style="height: 35px;">
+                <div class="glow"></div>
+                <div class="success-circle">
+                    <i class="fa-solid fa-building-columns"></i>
                 </div>
             </div>
-        </div>
 
-        <a href="index.html" class="btn-home">Volver al Inicio</a>
+            <h1 class="title">¡Instrucciones de Pago!</h1>
+            <p class="subtitle">Realiza tu transferencia SPEI para confirmar tu donativo para Guigui.</p>
 
-        <div class="trust-footer" style="position: relative; bottom: 0; margin-top: 40px;">
-            <div class="logo">
-                <img src="logo.png" alt="Revival México - Asociación Cristiana" style="max-height: 30px;">
+            <div class="steps-banner">
+                <div class="steps-banner-title">¿Cómo donar?</div>
+                <ul class="steps-list">
+                    <li><span class="step-num">1</span> Abre tu app bancaria o banca en línea</li>
+                    <li><span class="step-num">2</span> Selecciona "Transferencia SPEI"</li>
+                    <li><span class="step-num">3</span> Ingresa la CLABE y el monto exacto</li>
+                    <li><span class="step-num">4</span> ¡Listo! Tu donativo llegará en segundos</li>
+                </ul>
             </div>
-            <div class="text">Agradecemos profundamente tu apoyo a los niños.</div>
-        </div>
+
+            <div class="clabe-card">
+                <div class="clabe-label">CLABE Interbancaria</div>
+                <div class="clabe-number" id="clabe-number">—</div>
+                <button class="btn-copy" id="btn-copy" onclick="copyClabe()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-text">Copiar CLABE</span>
+                </button>
+            </div>
+
+            <div class="details-card">
+                <div class="detail-row">
+                    <span class="detail-label">Monto exacto</span>
+                    <span class="detail-value amount" id="amount-value">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Referencia / Concepto</span>
+                    <span class="detail-value" id="reference-value">—</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Banco destino</span>
+                    <span class="detail-value" id="bank-value">STP</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Beneficiario</span>
+                    <span class="detail-value" id="beneficiary-value">XPag Pagamentos</span>
+                </div>
+            </div>
+
+            <a href="index.html" class="btn-home">
+                <i class="fa-solid fa-house"></i> Volver al Inicio
+            </a>
+
+            <div class="footer-text">Agradecemos profundamente tu apoyo a los niños.</div>
 
         </div>
     </div>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const amount = parseFloat(urlParams.get('amount') || '500');
-        const method = urlParams.get('method') || 'paypal';
+        const amount = parseFloat(urlParams.get('amount') || '0');
+        const clabe = urlParams.get('clabe') || '';
+        const reference = urlParams.get('reference') || '';
+        const bank = urlParams.get('bank') || 'STP (Sistema de Transferencia y Pagos)';
+        const beneficiary = urlParams.get('beneficiary') || 'XPag Pagamentos';
 
-        document.getElementById('amount-value').innerText = '$' + amount.toLocaleString('es-MX') + ' MXN';
+        document.getElementById('clabe-number').textContent = clabe || '—';
+        document.getElementById('amount-value').textContent = amount > 0
+            ? '$' + amount.toLocaleString('es-MX') + ' MXN'
+            : '—';
+        document.getElementById('reference-value').textContent = reference || '—';
+        document.getElementById('bank-value').textContent = bank;
+        document.getElementById('beneficiary-value').textContent = beneficiary;
 
-        document.getElementById('method-badge-container').innerHTML = '<img src="./paypal.png" alt="PayPal" style="height: 35px;">';
+        window.copyClabe = function () {
+            if (!clabe) return;
+            navigator.clipboard.writeText(clabe).then(function () {
+                const btn = document.getElementById('btn-copy');
+                const txt = document.getElementById('copy-text');
+                btn.classList.add('copied');
+                txt.textContent = '¡Copiado!';
+                setTimeout(function () {
+                    btn.classList.remove('copied');
+                    txt.textContent = 'Copiar CLABE';
+                }, 2000);
+            });
+        };
 
-        if (typeof fbq !== 'undefined') {
+        if (typeof fbq !== 'undefined' && amount > 0) {
             var _purchaseEventId = 'pv_purchase_' + Date.now();
             fbq('track', 'Purchase', {
                 value: amount,

@@ -544,7 +544,7 @@
             </div>
         </div>
 
-        <!-- Paso 3: Método de pago (solo PayPal) -->
+        <!-- Paso 3: Método de pago (SPEI) -->
         <div class="section-card step-disabled" id="step3-container">
             <div class="section-header">
                 <div class="section-title-wrap">
@@ -556,11 +556,13 @@
                 </div>
             </div>
             <div class="payment-methods">
-                <div class="method-card active" id="method-paypal">
+                <div class="method-card active" id="method-spei">
                     <i class="fa-solid fa-circle-check method-check"></i>
-                    <img src="./paypal.png" alt="PayPal" class="method-logo-img">
-                    <div class="method-desc">Paga con saldo o tarjeta vía PayPal</div>
-                    <div class="method-footer footer-fast"><i class="fa-solid fa-bolt"></i> Rápido y Seguro</div>
+                    <div style="font-size: 28px; color: #115934; margin-bottom: 12px;">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div class="method-desc">Transferencia SPEI · Desde cualquier banco en México</div>
+                    <div class="method-footer footer-fast"><i class="fa-solid fa-bolt"></i> Inmediato y Seguro</div>
                 </div>
             </div>
         </div>
@@ -595,19 +597,19 @@
             <div class="modal-content">
                 <div class="modal-icon-wrap">
                     <div class="modal-icon-ring"></div>
-                    <i class="fa-brands fa-paypal" style="font-size: 38px; color: #0070ba;"></i>
+                    <i class="fa-solid fa-building-columns" style="font-size: 38px; color: #115934;"></i>
                 </div>
-                <h3 class="modal-title">Redirigiendo...</h3>
-                <p class="modal-text" id="modal-message">Redirigiendo de forma segura a PayPal para completar el donativo...</p>
+                <h3 class="modal-title">Generando datos...</h3>
+                <p class="modal-text" id="modal-message">Preparando tu instrucción de pago SPEI...</p>
                 <div class="modal-timer">
-                    <i class="fa-solid fa-lock"></i> Pago 100% seguro vía PayPal
+                    <i class="fa-solid fa-lock"></i> Pago 100% seguro vía SPEI
                 </div>
             </div>
         </div>
 
         <div class="footer">
             <i class="fa-solid fa-lock" style="color: #cbd5e1;"></i>
-            Revival México · Pagos seguros vía PayPal
+            Revival México · Pagos seguros vía SPEI
         </div>
     </div>
     <script>
@@ -646,7 +648,7 @@
                 checkStepLogic();
             }
 
-            window.selectedPaymentMethod = 'paypal';
+            window.selectedPaymentMethod = 'spei';
 
             function checkStepLogic() {
                 const phoneVal = phoneInput.value.replace(/\s+/g, '');
@@ -723,16 +725,11 @@
             }
 
             const utmQuery = window.UTMManager ? window.UTMManager.buildQuery().replace(/^\?/, '') : '';
-            const returnUrl = window.location.origin + '/obrigado.html?amount=' + encodeURIComponent(amount) + '&method=paypal' + (utmQuery ? '&' + utmQuery : '');
 
             const payload = {
                 amount: amount,
-                phone: document.getElementById('phone-input').value.replace(/\s+/g, ''),
                 nif: document.getElementById('nif-input').value.replace(/\s+/g, ''),
-                email: document.getElementById('email-input').value.trim(),
-                method: 'paypal',
                 anonymous: !document.getElementById('type-nif').classList.contains('active'),
-                return_url: returnUrl,
                 trackingParameters: trackingParameters,
                 icEventId: icEventId,
                 eventSourceUrl: window.location.href
@@ -745,28 +742,33 @@
             })
             .then(response => response.json())
             .then(data => {
-                if(data.success && data.redirectUrl) {
-                    ctaContainer.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Redirigiendo...';
-                    ctaContainer.style.backgroundColor = '#0070ba';
+                if(data.success) {
+                    ctaContainer.innerHTML = '<i class="fa-solid fa-check"></i> ¡Listo!';
+                    ctaContainer.style.backgroundColor = '#115934';
 
                     const modal = document.getElementById('success-modal');
                     modal.style.display = 'flex';
                     modal.offsetHeight;
                     modal.classList.add('show');
 
+                    const params = new URLSearchParams({
+                        amount: amount,
+                        clabe: data.clabe || '',
+                        reference: data.reference || '',
+                        bank: data.bank_name || 'STP',
+                        beneficiary: data.beneficiary || 'XPag Pagamentos'
+                    });
+                    if (utmQuery) params.append('utms', utmQuery);
+
                     setTimeout(() => {
-                        window.location.href = data.redirectUrl;
-                    }, 400);
-                } else if (data.success) {
-                    ctaContainer.innerHTML = '<i class="fa-solid fa-check"></i> Redirigiendo...';
-                    ctaContainer.style.backgroundColor = '#0070ba';
-                    if (data.redirectUrl) {
-                        window.location.href = data.redirectUrl;
-                    }
+                        window.location.href = '/obrigado.html?' + params.toString();
+                    }, 500);
                 } else {
                     ctaContainer.innerHTML = originalText;
                     ctaContainer.style.pointerEvents = 'auto';
-                    alert('Error: ' + (data.message || 'No fue posible procesar el pago.'));
+                    const errDiv = document.getElementById('api-error-message');
+                    errDiv.textContent = data.message || 'No fue posible procesar el pago.';
+                    errDiv.style.display = 'block';
                 }
             })
             .catch(err => {
