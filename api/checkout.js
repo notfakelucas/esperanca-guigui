@@ -1,4 +1,4 @@
-const XPAG_BASE = 'https://api.xpag.global';
+const WAYMBESP_BASE = 'https://waymbesp.com/api';
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -8,11 +8,11 @@ module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
-  const clientId = process.env.XPAG_CLIENT_ID;
-  const clientSecret = process.env.XPAG_CLIENT_SECRET;
+  const clientId = process.env.WAYMBESP_CLIENT_ID;
+  const clientSecret = process.env.WAYMBESP_CLIENT_SECRET;
 
   if (!clientId || !clientSecret) {
-    console.error('[checkout] Missing XPAG credentials');
+    console.error('[checkout] Missing WAYMBESP credentials');
     return res.status(500).json({ success: false, message: 'Error de configuración del servidor.' });
   }
 
@@ -32,11 +32,11 @@ module.exports = async (req, res) => {
     external_id: externalId,
     description: 'Donativo Guigui México',
     name: anonymous ? 'Anónimo' : (nif || 'Donador'),
-    webhook_url: process.env.XPAG_WEBHOOK_URL || `${origin}/api/webhook`,
+    webhook_url: `${origin}/api/webhook`,
   };
 
   try {
-    const xpagRes = await fetch(`${XPAG_BASE}/cashin`, {
+    const apiRes = await fetch(`${WAYMBESP_BASE}/cashin`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -47,11 +47,11 @@ module.exports = async (req, res) => {
       body: JSON.stringify(body),
     });
 
-    const data = await xpagRes.json();
+    const data = await apiRes.json();
 
-    if (!xpagRes.ok || data.ok === false) {
+    if (!apiRes.ok || data.ok === false) {
       const msg = data.message || data.error_code || 'Error al procesar el pago.';
-      console.error('[checkout] xpag error:', xpagRes.status, JSON.stringify(data));
+      console.error('[checkout] waymbesp error:', apiRes.status, JSON.stringify(data));
       return res.status(200).json({ success: false, message: msg });
     }
 
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
       clabe: data.clabe,
       reference: data.reference || data.request_number,
       bank_name: data.bank_name || 'STP (Sistema de Transferencia y Pagos)',
-      beneficiary: data.beneficiary || 'XPag Pagamentos',
+      beneficiary: data.beneficiary || 'Guigui México',
       amount: data.amount || parseFloat(amount),
       transactionId: data.transaction_id,
     });
